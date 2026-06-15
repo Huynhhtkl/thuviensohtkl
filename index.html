@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Thư viện số - HTKL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #fef9e6;
+            color: #2d3e50;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* ========== TRANG MỞ ĐẦU - PHÓNG TO NỔI BẬT ========== */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffb347, #ff6b6b, #4ecdc4);
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .splash-content {
+            max-width: 800px;
+            width: 90%;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 245, 0.95);
+            border-radius: 80px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+            animation: bounceIn 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid rgba(255,215,0,0.5);
+        }
+
+        .splash-content h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #f8a31e, #c43e2c, #f8a31e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .splash-content .sub {
+            font-size: 1.8rem;
+            color: #1e5f7a;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .splash-description {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #3a6b47;
+            font-weight: 600;
+            background: #fff0c0;
+            display: inline-block;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+        }
+
+        .btn-enter {
+            background: linear-gradient(95deg, #ff9f4a, #ff6a2e);
+            border: none;
+            padding: 16px 42px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-enter:hover {
+            transform: scale(1.08);
+            box-shadow: 0 18px 35px rgba(0,0,0,0.3);
+            background: linear-gradient(95deg, #ffb45e, #ff8540);
+        }
+
+        .deco-icon {
+            font-size: 5rem;
+            margin: 1rem;
+            display: inline-block;
+            animation: float 2.5s infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            60% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ========== THƯ VIỆN CHÍNH ========== */
+        .library-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .library-header {
+            text-align: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .library-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f9a825, #f57c00);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .library-header p {
+            background: #fff2df;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .cat-btn {
+            background: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            font-family: 'Quicksand', sans-serif;
+            color: #2c3e2f;
+            border: 1px solid #ffe0b5;
+        }
+
+        .cat-btn i {
+            font-size: 1.1rem;
+        }
+
+        .cat-btn:hover {
+            background: #fff0dd;
+            transform: translateY(-3px);
+        }
+
+        .cat-btn.active {
+            background: #f9a825;
+            color: white;
+            border-color: #f9a825;
+            box-shadow: 0 8px 18px rgba(249,168,37,0.3);
+        }
+
+        .category-info {
+            text-align: center;
+            background: #fff4e6;
+            width: fit-content;
+            margin: 0 auto 1rem auto;
+            padding: 0.3rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #b95f1a;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .book-card {
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ffefcf;
+        }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+        }
+
+        .book-cover {
+            aspect-ratio: 3 / 4;
+            background: #e9e3d5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .book-cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .book-card:hover .book-cover-img {
+            transform: scale(1.03);
+        }
+
+        .fallback-cover {
+            background: linear-gradient(145deg, #ffc48a, #ffa55c);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .book-info {
+            padding: 0.7rem 0.7rem 0.9rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #2b4f2b;
+            margin-bottom: 0.3rem;
+            line-height: 1.3;
+        }
+
+        .btn-group {
+            margin-top: 12px;
+        }
+
+        .btn-pdf {
+            background: #43a047;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 8px 0;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-pdf:hover {
+            background: #2e7d32;
+            transform: scale(0.98);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 2rem;
+            background: #fff2e0;
+            border-radius: 48px;
+        }
+
+        footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6967e3;
+        }
+
+        /* === MODAL ĐỌC PDF (IFRAME) === */
+        .pdf-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .pdf-modal-container {
+            background: white;
+            width: 90%;
+            max-width: 1000px;
+            height: 100%;
+            border-radius: 32px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pdf-modal-header {
+            background: #f9a825;
+            padding: 5px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .pdf-modal-header span {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-pdf-btn {
+            background: rgba(0,0,0,0.2);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .close-pdf-btn:hover {
+            background: rgba(0,0,0,0.5);
+            transform: scale(1.05);
+        }
+
+        .pdf-iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+        }
+
+        /* Modal thông báo cũ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 48px;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c3e50;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            opacity: 0;
+            transition: 0.2s;
+            z-index: 1200;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+        <div class="deco-icon">
+            <i class="fas fa-book-reader"></i> 🎈 <i class="fas fa-child"></i>
+        </div>
+        <h1>📖 Thư viện số</h1>
+        <div class="sub">Trường Tiểu học Huỳnh Thị Kim Liên</div>
+        <div class="splash-description">
+            🌟 Học vui, đọc sách mỗi ngày 🌟
+        </div>
+        <button class="btn-enter" id="enterLibraryBtn"><i class="fas fa-arrow-right"></i> VÀO THƯ VIỆN</button>
+        <div style="margin-top: 2rem; font-size: 2rem;">
+            🐼 🦊 🐸 🐌
+        </div>
+    </div>
+</div>
+
+<div id="mainLibrary" style="display: none;">
+    <div class="library-container">
+        <div class="library-header">
+            <h1><i class="fas fa-tree"></i> Thư viện số - Trường Tiểu học Huỳnh Thị Kim Liên <i class="fas fa-pencil-ruler"></i></h1>
+            <p><i class="fas fa-smile"></i> Chọn chủ đề và khám phá những cuốn sách hay</p>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div id="categoryInfoContainer" style="text-align: center;"></div>
+        <div id="booksGrid" class="books-grid"></div>
+        <footer>
+            <i class="fas fa-image"></i> Thiết kế và bản quyền: Tổ thiết kế Trường Tiểu học Huỳnh Thị Kim Liên 2026
+        </footer>
+    </div>
+</div>
+
+<div id="pdfViewerModal" class="pdf-modal">
+    <div class="pdf-modal-container">
+        <div class="pdf-modal-header">
+            <span><i class="fas fa-book-open"></i> <span id="pdfModalBookTitle">Đang đọc sách...</span></span>
+            <button class="close-pdf-btn" id="closePdfModalBtn">&times;</button>
+        </div>
+        <iframe id="pdfIframe" class="pdf-iframe" src=""></iframe>
+    </div>
+</div>
+
+<div id="globalModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle"><i class="fas fa-info-circle"></i> Thông báo</h3>
+        <p id="modalMessage">Đang tải...</p>
+        <button id="closeModalBtn" style="background:#f9a825; border:none; padding:8px 20px; border-radius:40px; margin-top:15px; font-weight:bold; cursor:pointer;">Đóng</button>
+    </div>
+</div>
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+    // ============================== CẤU TRÚC DỮ LIỆU SÁCH THEO FILE ĐÃ TẢI LÊN ==========================
+    const CATEGORIES = [
+        { id: "cat1", name: "📖 Câu chuyện đạo đức", icon: "fa-heart", folder: "cauchuyendaoduc" },
+        { id: "cat2", name: "⭐ Em muốn trở thành", icon: "fa-star", folder: "emmuontrothanh" },
+        { id: "cat3", name: "🌱 Việc tốt mỗi ngày", icon: "fa-seedling", folder: "viectotmoingay" },
+        { id: "cat4", name: "🐣 Câu chuyện đầu tiên của tôi", icon: "fa-feather", folder: "cauchuyendautiencuatoi" },
+        { id: "cat5", name: "🌸 Nuôi dưỡng tâm hồn", icon: "fa-leaf", folder: "nuoiduongtamhon" },
+        { id: "cat6", name: "🏯 Truyện tranh lịch sử", icon: "fa-landmark", folder: "truyentranhlichsu" },
+        { id: "cat7", name: "🐰 Truyện tranh khác", icon: "fa-bunny", folder: "truyentranhkhac" }
+    ];
+
+    const booksData = {
+        cat1: [
+            { title: "Thành thật", file: "thanhthat" },
+            { title: "Vui vẻ", file: "vuive" },
+            { title: "Cẩn thận", file: "canthan" },
+            { title: "Kết bạn", file: "ketban" },
+            { title: "Vẹt và Chuột", file: "vetvachuot" },
+            { title: "Thiên Nga thông thái", file: "thiennga" }
+            
+        ],
+        cat2: [
+            { title: "Bác sĩ", file: "bacsi" },
+            { title: "Đầu bếp", file: "daubep" },
+            { title: "Nhà khoa học", file: "nhakhoahoc" },
+            { title: "Phi công", file: "phicong" },
+            { title: "Vận động viên", file: "vandongvien" }
+        ],
+        cat3: [
+            { title: "Chân thành", file: "chanthanh" },
+            { title: "Giao tiếp", file: "giaotiep" },
+            { title: "Kiên trì", file: "kientri" },
+            { title: "Lịch sự", file: "lichsu" },
+            { title: "Rộng lượng", file: "rongluong" },
+            { title: "Tinh thần thể thao", file: "tinhthanthethao" },
+            { title: "Trìu mến", file: "triumen" }
+        ],
+        cat4: [
+            { title: "Chú quạ nhanh trí", file: "chuquanhanhtri" },
+            { title: "Giao thông trong mắt bé", file: "giaothongtrongmatbe" },
+            { title: "Khu rừng kỳ thú", file: "khurungkythu" },
+            { title: "Đại dương kỳ diệu", file: "daiduongkydieu" },
+            { title: "Ngày hội thể thao ở trường", file: "ngayhoithethaootruong" },
+            { title: "Cô bé và ba chú gấu", file: "cobevabachugau" }
+        ],
+        cat5: [
+            { title: "Quả trứng không muốn nở", file: "quatrungkhongmuonno" },
+            { title: "Hươu cao cổ bị cận thị", file: "huoucaocobicanthi" },
+            { title: "Sóc nhỏ bận rộn", file: "socnhobanron" },
+            { title: "Rái cá nhỏ sợ ở một mình", file: "raicanhosoomotminh" },
+            { title: "Chim cách cụt không hoàn hảo", file: "chimcanhcut" }
+        ],
+        cat6: [
+            { title: "Lê Văn Hưu", file: "levanhuu" },
+            { title: "Lý Công Uẩn", file: "lyconguan" },
+            { title: "Lý Thái Tổ", file: "lythaito" },
+            { title: "Lý Thường Kiệt", file: "lythuongkiet" },
+            { title: "Mạc Đĩnh Chi", file: "macdinhchi" },
+            { title: "Trần Khánh Dư", file: "trankhanhdu" },
+
+        ],
+        cat7: [
+            { title: "Chú chồn lười học", file: "chuchonluoihoc" },
+            { title: "Cuộc phiêu lưu của gà con", file: "cuocphieuluucuagacon" },
+            { title: "Hai chú gà trống", file: "haichugatrong" },
+            { title: "Ngôi nhà xanh", file: "ngoinhaxanh" },
+            { title: "Ngủ ngon nhé bé cún", file: "ngungonnhebecun" },
+            { title: "Quả dưa bở", file: "quaduabo" },
+            { title: "Quạ và Công", file: "quavacong" },
+            { title: "Sóc không hề tham lam", file: "sockhonghethamlam" },
+            { title: "Vịt con và gà con", file: "vitconvagacon" }
+        ]
+    };
+
+    function getCoverPath(categoryFolder, fileName) {
+        return `data/bia/${categoryFolder}/${fileName}.jpg`;
+    }
+
+    function getPdfPath(categoryFolder, fileName) {
+        return `data/sachpdf/${categoryFolder}/${fileName}.pdf`;
+    }
+
+    // ĐÃ CHỈNH SỬA: Tự động nhận diện thiết bị để kích hoạt phương án mở tốt nhất
+    function openPdfInModal(pdfPath, bookTitle) {
+        if (!pdfPath) {
+            showModal("🔔 Thiếu tài liệu", `Sách "${bookTitle}" chưa có file PDF. Vui lòng liên hệ thư viện để bổ sung.`);
+            return;
+        }
+
+        // Kiểm tra xem có phải đang chạy trên Điện thoại / Máy tính bảng hay không
+        var userAgent = navigator.userAgent.toLowerCase();
+        var isMobileOrTablet = userAgent.indexOf("iemobile") < 0 && (userAgent.match(/iphone|ipad|ipod/i) || userAgent.indexOf("android") >= 0);
+        
+        if (isMobileOrTablet) {
+            // Giải pháp tối ưu cho Di động: Mở tab mới độc lập
+            // Thiết bị di động sẽ tự động dùng Trình đọc PDF mặc định của hệ thống siêu mượt mà và an toàn
+            showToast(`📖 Đang tải sách trên thiết bị di động...`);
+            window.open(pdfPath, '_blank');
+        } else {
+            // Giữ nguyên giao diện trên Máy tính (PC)
+            const modal = document.getElementById('pdfViewerModal');
+            const iframe = document.getElementById('pdfIframe');
+            const titleSpan = document.getElementById('pdfModalBookTitle');
+            
+            titleSpan.innerText = bookTitle;
+            iframe.src = pdfPath;
+            modal.style.display = 'flex';
+            
+            showToast(`📖 Đang mở sách: ${bookTitle}`);
+        }
+    }
+
+    // Đóng modal PDF
+    function closePdfModal() {
+        const modal = document.getElementById('pdfViewerModal');
+        const iframe = document.getElementById('pdfIframe');
+        modal.style.display = 'none';
+        iframe.src = '';
+    }
+
+    // Modal + Toast
+    const modal = document.getElementById('globalModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    function showModal(title, msg) {
+        modalTitle.innerHTML = title;
+        modalMessage.innerText = msg;
+        modal.style.display = 'flex';
+    }
+    document.getElementById('closeModalBtn').onclick = () => { modal.style.display = 'none'; };
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+    function showToast(msg) {
+        const toast = document.getElementById('toastMsg');
+        toast.innerText = msg;
+        toast.style.opacity = '1';
+        setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+    }
+
+    // Render giao diện sách
+    let currentCategoryId = "cat1";
+    let currentCategoryFolder = "cauchuyendaoduc";
+
+    function renderBooks(categoryId) {
+        const books = booksData[categoryId];
+        const category = CATEGORIES.find(c => c.id === categoryId);
+        const categoryFolder = category ? category.folder : "";
+        const grid = document.getElementById('booksGrid');
+        
+        if (!books || books.length === 0) {
+            grid.innerHTML = `<div class="empty-message"><i class="fas fa-baby-carriage"></i> Chưa có sách nào trong mục này.</div>`;
+            return;
+        }
+
+        grid.innerHTML = books.map(book => {
+            const coverPath = getCoverPath(categoryFolder, book.file);
+            const pdfPath = getPdfPath(categoryFolder, book.file);
+            const safeTitle = book.title.replace(/'/g, "\\'");
+            
+            return `
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img class="book-cover-img" src="${coverPath}" alt="Bìa ${book.title}" 
+                             onerror="this.onerror=null; this.parentElement.innerHTML = '<div class=\\'fallback-cover\\'><i class=\\'fas fa-book-open\\' style=\\'font-size:3rem;\\'></i><div style=\\'font-weight:bold; padding: 0 10px;\\'>${book.title}</div></div>';">
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">📘 ${book.title}</div>
+                        <div class="btn-group">
+                            <button class="btn-pdf" onclick="window.handleReadPDFModal('${pdfPath}', '${safeTitle}')">
+                                <i class="fas fa-file-pdf"></i> Đọc sách
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // Cập nhật thông tin thể loại
+    function updateCategoryInfo(categoryId) {
+        const cat = CATEGORIES.find(c => c.id === categoryId);
+        const count = booksData[categoryId]?.length || 0;
+        const container = document.getElementById('categoryInfoContainer');
+        if (container && cat) {
+            container.innerHTML = `<div class="category-info"><i class="fas ${cat.icon}"></i> ${cat.name} · ${count} cuốn sách</div>`;
+        }
+    }
+
+    // Render tabs
+    function renderTabs() {
+        const tabsContainer = document.getElementById('categoryTabs');
+        tabsContainer.innerHTML = CATEGORIES.map(cat => `
+            <button class="cat-btn ${currentCategoryId === cat.id ? 'active' : ''}" data-cat="${cat.id}">
+                <i class="fas ${cat.icon}"></i> ${cat.name}
+            </button>
+        `).join('');
+        
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const catId = btn.getAttribute('data-cat');
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategoryId = catId;
+                renderBooks(currentCategoryId);
+                updateCategoryInfo(currentCategoryId);
+            });
+        });
+    }
+
+    // Hàm toàn cục để xử lý click từ nút đọc sách
+    window.handleReadPDFModal = (pdfPath, title) => {
+        openPdfInModal(pdfPath, title);
+    };
+
+    document.getElementById('closePdfModalBtn').addEventListener('click', closePdfModal);
+    const pdfModal = document.getElementById('pdfViewerModal');
+    pdfModal.addEventListener('click', (e) => {
+        if (e.target === pdfModal) {
+            closePdfModal();
+        }
+    });
+
+    // KHỞI TẠO: chuyển từ splash vào thư viện
+    const splash = document.getElementById('splashScreen');
+    const mainLib = document.getElementById('mainLibrary');
+    const enterBtn = document.getElementById('enterLibraryBtn');
+
+    enterBtn.addEventListener('click', () => {
+        splash.style.opacity = '0';
+        setTimeout(() => {
+            splash.style.display = 'none';
+            mainLib.style.display = 'block';
+            renderTabs();
+            currentCategoryId = "cat1";
+            renderBooks("cat1");
+            updateCategoryInfo("cat1");
+        }, 700);
+    });
+</script>
+</body>
+</html>
